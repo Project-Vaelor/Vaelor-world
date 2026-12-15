@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bfw3itu65dqls"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crate"]
+albedo_color = Color(0.42032248, 0.267767, 0.12789217, 1)
+roughness = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crate"]
+
+[node name="Crate" type="StaticBody3D" unique_id=847239631]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1439715203]
+mesh = SubResource("BoxMesh_crate")
+surface_material_override/0 = SubResource("StandardMaterial3D_crate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1824840160]
+shape = SubResource("BoxShape3D_crate")

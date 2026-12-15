@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://props/crate.tscn" id="1_crate"]
+[ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://props/tree/tree_birch.tscn" id="2_tree"]
+[ext_resource type="Script" path="res://world/terrain_preview.gd" id="3_preview"]
+
+[node name="Hills" type="Node3D"]
+
+[node name="Terrain" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 0)
+script = ExtResource("3_preview")
+metadata/heightmap = "res://world_src/hills_heights.png"
+metadata/height_scale = 6.0
+metadata/base_y = 0.25
+metadata/step = 1.0
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="CrateHill" parent="Props" instance=ExtResource("1_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 5.63, 8)
+
+[node name="TreeHill" parent="Props" instance=ExtResource("2_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 3.9, 20)
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="npc_3" type="Node3D" parent="NPCs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 2.65, 4)
+metadata/npc_id = "npc_3"
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="spawn_0" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 2.65, 16)
