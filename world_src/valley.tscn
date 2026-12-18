@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ca7diyv3fnllb"]
 
-[ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://props/crate.tscn" id="1_crate"]
-[ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://props/tree/tree_birch.tscn" id="2_tree"]
-[ext_resource type="PackedScene" path="res://props/campfire/campfire.tscn" id="3_campfire"]
+[ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://assets/crate.tscn" id="1_crate"]
+[ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://assets/props/tree/tree_birch.tscn" id="2_tree"]
+[ext_resource type="PackedScene" path="res://assets/props/campfire/campfire.tscn" id="3_campfire"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_terrain"]
 size = Vector3(64, 0.5, 64)
