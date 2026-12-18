@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://mmmtdkfq81d5"]
 
+[ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://props/crate.tscn" id="1_kt643"]
 [ext_resource type="PackedScene" path="res://props/campfire/campfire.tscn" id="1_m04f6"]
 [ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://props/tree/tree_birch.tscn" id="2_kt643"]
 
@@ -27,6 +28,12 @@ shape = SubResource("BoxShape3D_m04f6")
 
 [node name="Props" type="Node3D" parent="." unique_id=104877007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1023.9475)
+
+[node name="Crate_portal" parent="Props" unique_id=847239631 instance=ExtResource("1_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.75, -30)
+collision_layer = 3
+collision_mask = 3
+metadata/object_id = "portal_to_main"
 
 [node name="Campfire2" parent="Props" unique_id=992166601 instance=ExtResource("1_m04f6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.622684, 0.26948664, 14.1622925)
