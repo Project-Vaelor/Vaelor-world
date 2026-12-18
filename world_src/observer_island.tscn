@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://mmmtdkfq81d5"]
 
-[ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://props/crate.tscn" id="1_kt643"]
-[ext_resource type="PackedScene" path="res://props/campfire/campfire.tscn" id="1_m04f6"]
-[ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://props/tree/tree_birch.tscn" id="2_kt643"]
+[ext_resource type="PackedScene" uid="uid://bfw3itu65dqls" path="res://assets/crate.tscn" id="1_kt643"]
+[ext_resource type="PackedScene" path="res://assets/props/campfire/campfire.tscn" id="1_m04f6"]
+[ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://assets/props/tree/tree_birch.tscn" id="2_kt643"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_uf3hw"]
 size = Vector3(64, 0.5, 64)
@@ -144,3 +144,4 @@ transform = Transform3D(0.7971832, 0, -0.6037374, 0, 1, 0, 0.6037374, 0, 0.79718
 
 [node name="TreeBirch13" parent="Props/Trees/Tree_Y" unique_id=587055945 instance=ExtResource("2_kt643")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.24736, 0.25109848, 16.160706)
+

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check-world:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Vaelor-world
+        uses: actions/checkout@v4
+        with:
+          path: Vaelor-world
+          submodules: false
+
+      - name: Checkout Vaelor-server
+        uses: actions/checkout@v4
+        with:
+          repository: Project-Vaelor/Vaelor-server
+          # Актуальная ветка сервера с закоммиченными чанками и ChunkSchema.
+          # После влития в main можно заменить на main.
+          ref: feat/indev2
+          path: Vaelor-server
+
+      - name: Подтянуть сабмодуль assets и LFS
+        working-directory: Vaelor-world
+        run: |
+          git submodule update --init --recursive
+          git -C assets lfs pull
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+
+      - name: Импорт ресурсов
+        working-directory: Vaelor-world
+        run: godot --headless --path . --import
+
+      - name: Строгий экспорт мира
+        working-directory: Vaelor-world
+        run: |
+          mkdir -p "$RUNNER_TEMP/world-out"
+          VAELOR_WORLD_OUT="$RUNNER_TEMP/world-out" \
+            godot --headless --path . --script res://tools/export_world.gd
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установить pydantic
+        run: python -m pip install --disable-pip-version-check pydantic
+
+      - name: Проверка уникальности UID
+        run: python Vaelor-world/tools/check_uids.py Vaelor-world
+
+      - name: Валидация чанков по ChunkSchema и diff с сервером
+        env:
+          PYTHONPATH: ${{ github.workspace }}/Vaelor-server/src
+        run: |
+          python Vaelor-world/tools/validate_chunks.py "$RUNNER_TEMP/world-out" \
+            --server-dir Vaelor-server \
+            --compare Vaelor-server/src/vaelor_server/data/world \
+            --assets-dir Vaelor-world/assets

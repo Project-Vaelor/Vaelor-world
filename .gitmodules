@@ -1,3 +1,4 @@
 [submodule "assets"]
 	path = assets
 	url = https://github.com/Project-Vaelor/Vaelor-assets.git
+	branch = main

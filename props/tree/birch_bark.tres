@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://sqt41cjcpdwo"]
-
-[ext_resource type="Texture2D" uid="uid://dj513lp1fj1iq" path="res://props/tree/Birch_Bark.png" id="1_f7iqw"]
-
-[resource]
-albedo_texture = ExtResource("1_f7iqw")
-roughness = 0.9
