@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://mmmtdkfq81d5"]
+
+[ext_resource type="PackedScene" path="res://props/campfire/campfire.tscn" id="1_m04f6"]
+[ext_resource type="PackedScene" uid="uid://bfnv56eilo1he" path="res://props/tree/tree_birch.tscn" id="2_kt643"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uf3hw"]
+size = Vector3(64, 0.5, 64)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mi0ey"]
+albedo_color = Color(0.309804, 0.427451, 0.309804, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m04f6"]
+size = Vector3(64, 0.5, 64)
+
+[node name="ObserverIsland" type="Node3D" unique_id=1050893356]
+
+[node name="Terrain" type="StaticBody3D" parent="." unique_id=966915542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1024)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain" unique_id=1312490435]
+mesh = SubResource("BoxMesh_uf3hw")
+surface_material_override/0 = SubResource("StandardMaterial3D_mi0ey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain" unique_id=1961816465]
+shape = SubResource("BoxShape3D_m04f6")
+
+[node name="Props" type="Node3D" parent="." unique_id=104877007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1023.9475)
+
+[node name="Campfire2" parent="Props" unique_id=992166601 instance=ExtResource("1_m04f6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.622684, 0.26948664, 14.1622925)
+
+[node name="Campfire" parent="Props" unique_id=2068772051 instance=ExtResource("1_m04f6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.622684, 0.26948664, -7.569824)
+
+[node name="Trees" type="Node3D" parent="Props" unique_id=961807503]
+
+[node name="Tree_X" type="Node3D" parent="Props/Trees" unique_id=1319347769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8546839, 0, -34.391846)
+
+[node name="TreeBirch2" parent="Props/Trees/Tree_X" unique_id=1091662436 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.72462, 0.25109848, 19.125732)
+
+[node name="TreeBirch3" parent="Props/Trees/Tree_X" unique_id=1994957874 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.280332, 0.25109848, 16.693848)
+
+[node name="TreeBirch5" parent="Props/Trees/Tree_X" unique_id=1455987884 instance=ExtResource("2_kt643")]
+transform = Transform3D(-0.0115367435, 0, 0.9999334, 0, 1, 0, -0.9999334, 0, -0.0115367435, 22.084297, 0.25109848, 12.27124)
+
+[node name="TreeBirch6" parent="Props/Trees/Tree_X" unique_id=1236132435 instance=ExtResource("2_kt643")]
+transform = Transform3D(-0.0115367435, 0, 0.9999334, 0, 1, 0, -0.9999334, 0, -0.0115367435, 17.815216, 0.25109848, 16.36267)
+
+[node name="TreeBirch7" parent="Props/Trees/Tree_X" unique_id=1911142291 instance=ExtResource("2_kt643")]
+transform = Transform3D(-0.0115367435, 0, 0.9999334, 0, 1, 0, -0.9999334, 0, -0.0115367435, 14.263087, 0.25109848, 19.23706)
+
+[node name="TreeBirch9" parent="Props/Trees/Tree_X" unique_id=656495202 instance=ExtResource("2_kt643")]
+transform = Transform3D(-0.0115367435, 0, 0.9999334, 0, 1, 0, -0.9999334, 0, -0.0115367435, 19.44629, 0.25109848, 14.88916)
+
+[node name="TreeBirch8" parent="Props/Trees/Tree_X" unique_id=943110526 instance=ExtResource("2_kt643")]
+transform = Transform3D(0.9993375, 0, -0.036392998, 0, 1, 0, 0.036392998, 0, 0.9993375, 22.009544, 0.25109848, 23.852783)
+
+[node name="TreeBirch10" parent="Props/Trees/Tree_X" unique_id=258429835 instance=ExtResource("2_kt643")]
+transform = Transform3D(0.9993375, 0, -0.036392998, 0, 1, 0, 0.036392998, 0, 0.9993375, 19.521046, 0.25109848, 21.092285)
+
+[node name="TreeBirch11" parent="Props/Trees/Tree_X" unique_id=380334548 instance=ExtResource("2_kt643")]
+transform = Transform3D(0.9993375, 0, -0.036392998, 0, 1, 0, 0.036392998, 0, 0.9993375, 12.22737, 0.25109848, 15.071777)
+
+[node name="TreeBirch12" parent="Props/Trees/Tree_X" unique_id=314977247 instance=ExtResource("2_kt643")]
+transform = Transform3D(0.9993375, 0, -0.036392998, 0, 1, 0, 0.036392998, 0, 0.9993375, 9.738872, 0.25109848, 12.311279)
+
+[node name="TreeBirch13" parent="Props/Trees/Tree_X" unique_id=1787276275 instance=ExtResource("2_kt643")]
+transform = Transform3D(-0.0115367435, 0, 0.9999334, 0, 1, 0, -0.9999334, 0, -0.0115367435, 12.672933, 0.25109848, 21.908325)
+
+[node name="TreeBirch14" parent="Props/Trees/Tree_X" unique_id=1037437033 instance=ExtResource("2_kt643")]
+transform = Transform3D(-0.0115367435, 0, 0.9999334, 0, 1, 0, -0.9999334, 0, -0.0115367435, 10.0349245, 0.25109848, 24.526245)
+
+[node name="Tree_U" type="Node3D" parent="Props/Trees" unique_id=1076678413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6193943, 0, -0.53808594)
+
+[node name="TreeBirch" parent="Props/Trees/Tree_U" unique_id=2015225229 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.154718, 0.25109848, 6.859192)
+
+[node name="TreeBirch2" parent="Props/Trees/Tree_U" unique_id=2109206455 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.830202, 0.25109848, 4.6033936)
+
+[node name="TreeBirch3" parent="Props/Trees/Tree_U" unique_id=1550083763 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.483027, 0.25109848, 1.9345703)
+
+[node name="TreeBirch4" parent="Props/Trees/Tree_U" unique_id=213833817 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.429234, 0.25109848, -1.2583008)
+
+[node name="TreeBirch5" parent="Props/Trees/Tree_U" unique_id=1768110639 instance=ExtResource("2_kt643")]
+transform = Transform3D(-0.0115367435, 0, 0.9999334, 0, 1, 0, -0.9999334, 0, -0.0115367435, 29.496483, 0.25109848, -2.7436523)
+
+[node name="TreeBirch6" parent="Props/Trees/Tree_U" unique_id=1171639880 instance=ExtResource("2_kt643")]
+transform = Transform3D(-0.0115367435, 0, 0.9999334, 0, 1, 0, -0.9999334, 0, -0.0115367435, 25.920797, 0.25109848, 0.24993896)
+
+[node name="Tree_Y" type="Node3D" parent="Props/Trees" unique_id=1588848427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6193943, 0, 2.6394043)
+
+[node name="TreeBirch" parent="Props/Trees/Tree_Y" unique_id=339564767 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.154718, 0.25109848, 10.41333)
+
+[node name="TreeBirch2" parent="Props/Trees/Tree_Y" unique_id=915045088 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.99446, 0.25109848, 10.41333)
+
+[node name="TreeBirch3" parent="Props/Trees/Tree_Y" unique_id=1747298468 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.881739, 0.25109848, 10.41333)
+
+[node name="TreeBirch4" parent="Props/Trees/Tree_Y" unique_id=1915335191 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.052088, 0.25109848, 10.41333)
+
+[node name="TreeBirch5" parent="Props/Trees/Tree_Y" unique_id=863050122 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.154718, 0.25109848, 21.145813)
+
+[node name="TreeBirch6" parent="Props/Trees/Tree_Y" unique_id=557998590 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.99446, 0.25109848, 21.145813)
+
+[node name="TreeBirch7" parent="Props/Trees/Tree_Y" unique_id=381412126 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.881739, 0.25109848, 21.145813)
+
+[node name="TreeBirch8" parent="Props/Trees/Tree_Y" unique_id=459509761 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.052088, 0.25109848, 21.145813)
+
+[node name="TreeBirch9" parent="Props/Trees/Tree_Y" unique_id=1030099784 instance=ExtResource("2_kt643")]
+transform = Transform3D(0.7971832, 0, -0.6037374, 0, 1, 0, 0.6037374, 0, 0.7971832, 27.60216, 0.25109848, 19.312439)
+
+[node name="TreeBirch10" parent="Props/Trees/Tree_Y" unique_id=431084190 instance=ExtResource("2_kt643")]
+transform = Transform3D(0.7971832, 0, -0.6037374, 0, 1, 0, 0.6037374, 0, 0.7971832, 24.285671, 0.25109848, 16.80072)
+
+[node name="TreeBirch11" parent="Props/Trees/Tree_Y" unique_id=1458046554 instance=ExtResource("2_kt643")]
+transform = Transform3D(0.7971832, 0, -0.6037374, 0, 1, 0, 0.6037374, 0, 0.7971832, 21.00708, 0.25109848, 14.317749)
+
+[node name="TreeBirch12" parent="Props/Trees/Tree_Y" unique_id=2100186069 instance=ExtResource("2_kt643")]
+transform = Transform3D(0.7971832, 0, -0.6037374, 0, 1, 0, 0.6037374, 0, 0.7971832, 17.954145, 0.25109848, 12.005615)
+
+[node name="TreeBirch13" parent="Props/Trees/Tree_Y" unique_id=587055945 instance=ExtResource("2_kt643")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.24736, 0.25109848, 16.160706)
